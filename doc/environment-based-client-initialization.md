@@ -4,8 +4,8 @@
 The SDK client can also be initialized directly from environment variables using the `from_env` class method. This allows the SDK to automatically read configuration values from the runtime environment or a `.env` file.
 
 ```ruby
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 # Create client from environment
 client = Client.from_env
@@ -24,8 +24,8 @@ so the `from_env` method can access them.
 
 ```ruby
 require 'dotenv/load'
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 # Create client from environment
 client = Client.from_env
@@ -46,10 +46,6 @@ Values provided through arguments take precedence over those defined in environm
 ```ruby
 ENVIRONMENT='production'
 
-OAUTH_CLIENT_ID='oauthClientId'
-OAUTH_CLIENT_SECRET='oauthClientSecret'
-OAUTH_SCOPES=READ,WRITE
-OAUTH_CLOCK_SKEW=5
 
 LOG_LEVEL=Debug
 MASK_SENSITIVE_HEADERS=true

@@ -4,11 +4,11 @@
 $LOAD_PATH.unshift(File.expand_path('../lib', __dir__))
 
 # Require the gem
-require 'tql_otr_factoring_data_exchange'
+require 'freight_financials_webhook_ingestion_api'
 
-puts 'TqlOtrFactoringDataExchange SDK loaded!'
-puts 'You can now create a client with: client = TqlOtrFactoringDataExchange::Client.new'
-puts 'Or use from_env: client = TqlOtrFactoringDataExchange::Client.from_env'
+puts 'FreightFinancialsWebhookIngestionApi SDK loaded!'
+puts 'You can now create a client with: client = FreightFinancialsWebhookIngestionApi::Client.new'
+puts 'Or use from_env: client = FreightFinancialsWebhookIngestionApi::Client.from_env'
 
 # Start an interactive IRB session
 require 'irb'

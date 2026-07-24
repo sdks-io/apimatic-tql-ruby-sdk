@@ -16,25 +16,16 @@ The following parameters are configurable for the API Client:
 | http_callback | `HttpCallBack` | The Http CallBack allows defining callables for pre and post API calls. |
 | proxy_settings | [`ProxySettings`](../doc/proxy-settings.md) | Optional proxy configuration to route HTTP requests through a proxy server. |
 | logging_configuration | [`LoggingConfiguration`](../doc/logging-configuration.md) | The SDK logging configuration for API calls |
-| client_credentials_auth_credentials | [`ClientCredentialsAuthCredentials`](auth/oauth-2-client-credentials-grant.md) | The credential object for OAuth 2 Client Credentials Grant |
 
 The API client can be initialized as follows:
 
 ## Code-Based Client Initialization
 
 ```ruby
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 client = Client.new(
-  client_credentials_auth_credentials: ClientCredentialsAuthCredentials.new(
-    oauth_client_id: 'OAuthClientId',
-    oauth_client_secret: 'OAuthClientSecret',
-    oauth_scopes: [
-      OauthScope::FACTORING_WRITE,
-      OauthScope::FACTORING_READ
-    ]
-  ),
   logging_configuration: LoggingConfiguration.new(
     log_level: Logger::INFO,
     request_logging_config: RequestLoggingConfiguration.new(
@@ -50,8 +41,8 @@ client = Client.new(
 ## Environment-Based Client Initialization
 
 ```ruby
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 # Create client from environment
 client = Client.from_env
@@ -59,7 +50,7 @@ client = Client.from_env
 
 See the [`Environment-Based Client Initialization`](../doc/environment-based-client-initialization.md) section for details.
 
-## TQL <> OTR — Factoring Data Exchange Client
+## Freight Financials — Webhook Ingestion API Client
 
 The gateway for the SDK. This class acts as a factory for the Apis and also holds the configuration of the SDK.
 
@@ -67,9 +58,10 @@ The gateway for the SDK. This class acts as a factory for the Apis and also hold
 
 | Name | Description |
 |  --- | --- |
-| invoices | Gets InvoicesApi |
-| documents | Gets DocumentsApi |
 | assignments | Gets AssignmentsApi |
+| documents | Gets DocumentsApi |
+| freight_audit | Gets FreightAuditApi |
+| invoices | Gets InvoicesApi |
 | loads | Gets LoadsApi |
-| oauth_authorization | Gets OauthAuthorizationApi |
+| rating | Gets RatingApi |
 

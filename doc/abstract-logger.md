@@ -19,7 +19,7 @@ In order to provide custom logger implementation, the `AbstractLogger` class mus
 require 'ougai'
 require 'logger'
 
-include TqlOtrFactoringDataExchange
+include FreightFinancialsWebhookIngestionApi
 
 
 class CustomLogger < AbstractLogger
@@ -38,8 +38,8 @@ end
 Following is how the custom logger implementation can be injected in the SDK client.
 
 ```ruby
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 client = Client.new(
   logging_configuration: LoggingConfiguration.new(

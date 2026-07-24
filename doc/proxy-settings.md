@@ -15,11 +15,11 @@ Represents the proxy server configurations for API calls.
 ## Usage Example
 
 ```ruby
-require 'tql_otr_factoring_data_exchange'
-include TqlOtrFactoringDataExchange
+require 'freight_financials_webhook_ingestion_api'
+include FreightFinancialsWebhookIngestionApi
 
 
-client = TqlOtrFactoringDataExchange::Client.new(
+client = FreightFinancialsWebhookIngestionApi::Client.new(
   proxy_settings: ProxySettings.new(
     address: "http://localhost",
     port: 8888,

@@ -1,10 +1,6 @@
 
 # Assignment Request
 
-Request to assign or unassign a factoring company from a carrier. The carrier is identified by `carrier`. The `effectiveDate` indicates when the assignment or un-assignment took effect.
-
-*This model accepts additional fields of type Object.*
-
 ## Structure
 
 `AssignmentRequest`
@@ -13,41 +9,33 @@ Request to assign or unassign a factoring company from a carrier. The carrier is
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `carrier` | [CarrierInput](../../doc/models/carrier-input.md) \| [CarrierInput1](../../doc/models/carrier-input-1.md) | Required | Carrier information for the invoiced shipment. At least one of `mcNumber` or `dotNumber` must be provided. |
-| `status` | [`AssignmentStatus`](../../doc/models/assignment-status.md) | Required | Whether the factoring company is assigned to or unassigned from the carrier. |
-| `effective_date` | `Date` | Required | The date the assignment or un-assignment took effect ("as of" date). [ISO 8601](https://www.iso.org/iso-8601-date-and-time-format.html) date format (YYYY-MM-DD). |
-| `document` | [`Base64Document`](../../doc/models/base-64-document.md) | Optional | An optional document to include with the request, encoded as a base64 string. |
-| `additional_properties` | `Hash[String, Object]` | Optional | - |
+| `carrier` | [`Carrier`](../../doc/models/carrier.md) | Optional | - |
+| `document` | [`UploadRequest`](../../doc/models/upload-request.md) | Optional | - |
+| `effective_date` | `Date` | Optional | - |
+| `status` | `Integer` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "carrier": {
-    "carrierName": "Swift Logistics LLC",
-    "mcNumber": "MC-654321",
-    "dotNumber": "7654321",
-    "scac": "SWFT",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
+```ruby
+assignment_request = AssignmentRequest.new(
+  carrier: Carrier.new(
+    carrier_name: 'carrierName0',
+    dot_number: 'dotNumber6',
+    mc_number: 'mcNumber0',
+    scac: 'scac2'
+  ),
+  document: UploadRequest.new(
+    content: 'content0',
+    content_type: 'contentType2',
+    document_type: 98,
+    file_name: 'fileName0',
+    invoice_number: 'invoiceNumber6',
+    additional_properties: {
+      'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')
     }
-  },
-  "status": "Assigned",
-  "effectiveDate": "2026-04-24",
-  "document": {
-    "content": "content0",
-    "fileName": "fileName0",
-    "contentType": "contentType2",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
-    }
-  },
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  ),
+  effective_date: Date.iso8601('2016-03-13'),
+  status: 236
+)
 ```
 

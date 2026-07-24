@@ -1,10 +1,6 @@
 
 # Assignment Response
 
-Acknowledgement that the assignment was recorded.
-
-*This model accepts additional fields of type Object.*
-
 ## Structure
 
 `AssignmentResponse`
@@ -13,34 +9,33 @@ Acknowledgement that the assignment was recorded.
 
 | Name | Type | Tags | Description |
 |  --- | --- | --- | --- |
-| `assignment_id` | `UUID \| String` | Optional | System-generated unique identifier for this assignment record. |
-| `carrier` | [`Carrier1`](../../doc/models/carrier-1.md) | Optional | Carrier that was assigned/unassigned. |
-| `status` | [`AssignmentStatus`](../../doc/models/assignment-status.md) | Optional | Whether the factoring company is assigned to or unassigned from the carrier. |
-| `effective_date` | `Date` | Optional | The effective date that was recorded. |
-| `recorded_at` | `DateTime` | Optional | UTC timestamp when TQL recorded this assignment. |
-| `additional_properties` | `Hash[String, Object]` | Optional | - |
+| `data` | [`AssignmentResponseData`](../../doc/models/assignment-response-data.md) | Optional | - |
+| `errors` | `Array[String]` | Optional | - |
+| `is_success` | `TrueClass \| FalseClass` | Optional | - |
 
-## Example (as JSON)
+## Example
 
-```json
-{
-  "status": "Assigned",
-  "effectiveDate": "2026-04-24",
-  "assignmentId": "0000124e-0000-0000-0000-000000000000",
-  "carrier": {
-    "carrierName": "carrierName0",
-    "mcNumber": "mcNumber0",
-    "dotNumber": "dotNumber6",
-    "exampleAdditionalProperty": {
-      "key1": "val1",
-      "key2": "val2"
+```ruby
+assignment_response = AssignmentResponse.new(
+  data: AssignmentResponseData.new(
+    assignment_id: '00000754-0000-0000-0000-000000000000',
+    carrier: Carrier.new(
+      carrier_name: 'carrierName0',
+      dot_number: 'dotNumber6',
+      mc_number: 'mcNumber0',
+      scac: 'scac2'
+    ),
+    effective_date: Date.iso8601('2016-03-13'),
+    recorded_at: DateTimeHelper.from_rfc3339('2016-03-13T12:52:32.123Z'),
+    status: 78,
+    additional_properties: {
+      'exampleAdditionalProperty' => JSON.parse('{"key1":"val1","key2":"val2"}')
     }
-  },
-  "recordedAt": "2016-03-13T12:52:32.123Z",
-  "exampleAdditionalProperty": {
-    "key1": "val1",
-    "key2": "val2"
-  }
-}
+  ),
+  errors: [
+    'errors9'
+  ],
+  is_success: false
+)
 ```
 
